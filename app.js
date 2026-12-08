@@ -31,11 +31,6 @@ app.use((err, req, res, next) => {
   res.status(500).render("error", { title: "error page" });
 });
 
-//server
-const server = app.listen(process.env.PORT, () => {
-  console.log("running");
-});
-
-server.on("error", (err) => {
-  console.error(err);
-});
+module.exports = {
+  app,
+}
