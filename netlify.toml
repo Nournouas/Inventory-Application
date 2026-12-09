@@ -1,8 +1,12 @@
 [functions]
-  external_node_modules = ["express"]
+  external_node_modules = ["express", "ejs"]
   node_bundler = "esbuild"
+  included_files = ["views/**"]
 [[redirects]]
-  force = true
+  force = false
   from = "/*"
   status = 200
   to = "/.netlify/functions/api/:splat"
+[build]
+  command = "echo building"
+  publish = "./public"
