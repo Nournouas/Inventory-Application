@@ -31,11 +31,15 @@ app.use((err, req, res, next) => {
   res.status(500).render("error", { title: "error page" });
 });
 
+module.exports = {
+  app
+}
+
 //server
-const server = app.listen(process.env.PORT, () => {
+/*const server = app.listen(process.env.PORT, () => {
   console.log("running");
 });
 
 server.on("error", (err) => {
   console.error(err);
-});
+});*/
