@@ -1,6 +1,5 @@
 const pool = require("../database/pool");
 const {
-  getAllProductsQuery,
   getAllCategoriesQuery,
   addCategoryQuery,
   deleteProductOnCategoryQuery,
@@ -30,6 +29,7 @@ const getAllCategories = async (req, res, next) => {
     res.render("categories", {
       title: "Categories",
       categories: categories.rows,
+      errors: [],
     });
   } catch (err) {
     next(err);
@@ -41,8 +41,9 @@ const addCategory = [
   async (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      console.log(errors);
-      return res.status(400).redirect("/categories");
+      const categories = await pool.query(getAllCategoriesQuery);
+      res.render("categories", {title: "Categories", categories: categories.rows, errors: errors.errors});
+      return;
     }
     const { categoryName, categoryTotal } = matchedData(req);
     const values = [categoryName, categoryTotal];
@@ -60,8 +61,9 @@ const deleteCategory = [
   async (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      console.log(errors);
-      return res.status(400).redirect("/categories");
+      const categories = await pool.query(getAllCategoriesQuery);
+      res.render("categories", {title: "Categories", categories: categories.rows, errors: errors.errors});
+      return;
     }
     const { deleteId } = matchedData(req);
     const values = [deleteId];
@@ -86,8 +88,9 @@ const updateCategory = [
   async (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      console.log(errors);
-      return res.status(400).redirect("/categories");
+      const categories = await pool.query(getAllCategoriesQuery);
+      res.render("categories", {title: "Categories", categories: categories.rows, errors: errors.errors});
+      return;
     }
     const { categoryName, categoryTotal } = matchedData(req);
     const values = [categoryName, categoryTotal, req.params.category];

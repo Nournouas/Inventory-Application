@@ -36,10 +36,13 @@ module.exports = {
 }
 
 //server
-/*const server = app.listen(process.env.PORT, () => {
-  console.log("running");
-});
+if (require.main === module) {
+  const server = app.listen(process.env.PORT, () => {
+    console.log("running");
+  });
 
-server.on("error", (err) => {
-  console.error(err);
-});*/
+  server.on("error", (err) => {
+    console.error(err);
+  });
+}
+

@@ -47,7 +47,6 @@ nav a{
 }
 
 nav .active{
-  padding: 16px 32px;
   background-color: var(--magenta);
   color: var(--platinum);
 }
@@ -67,6 +66,21 @@ nav a:hover{
   scale: 1.1;
   text-decoration: underline;
   color: var(--turquoise);
+}
+
+@media (max-width: 600px) {
+  nav {
+    gap: 8px;
+    padding: 2vh 2vw;
+    min-height: 30px;
+  }
+  nav a{
+    font-size: 16px;
+    padding: 8px 15px;
+    text-decoration: none;
+    color: var(--platinum);
+    transition: ease-in-out 200ms;
+  }
 }
 
 /* ====================*/
@@ -101,6 +115,7 @@ main{
   align-items: center;
   justify-content: space-between;
 }
+
 .hero-img{
   max-width: min(50vw, 500px);
 }
@@ -153,6 +168,35 @@ main{
   max-height: 200px;
   margin-bottom: 16px;
   align-self: center;
+}
+
+@media (max-width: 600px) {
+  .hero-div{
+    flex-direction: column;
+    min-height: 30vh;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-img{
+    max-width: min(50vw, 500px);
+  }
+  .card-container{
+    flex-direction: column;
+    justify-content: left;
+    gap: 5vw;
+  }
+  .card{
+   max-width: 100%;
+  }
+
+  .product-img{
+    max-width: 100%;
+    max-height: 150px;
+    margin-bottom: 16px;
+    align-self: center;
+  }
+
 }
 /* ====================*/
 
@@ -262,6 +306,17 @@ label{
 }
 .h2-title{
   margin-bottom: 32px;
+}
+
+@media (max-width: 600px) {
+  .products-main{
+    display: flex;
+    flex-direction: column;
+    gap: 3vw;
+  }
+  .products-edit-main > h1{
+    width: 100%;
+  }
 }
 /* ====================*/
 

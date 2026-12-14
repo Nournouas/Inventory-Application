@@ -9,7 +9,6 @@
       <br>
       <form class="product-form" action="/categories/<%= category.id %>/edit" method="post">
         <label for="categoryName">Category Name:</label>
-        <% console.log() %>
         <input type="text" name="categoryName" id="categoryName" value="<%= category.categoryname %>">
         <label for="categoryTotal">Total:</label>
         <input type="number" name="categoryTotal" id="categoryTotal" value="<%= category.total %>">
