@@ -1,7 +1,6 @@
 # Inventory Manager
 
 A server-rendered inventory app for a PC parts shop. You can manage categories (RAM, CPUs, GPUs and so on) and the products in each one, including SKU, price, stock and capacity. This project was part of my long journey with the odin project.
-The focus of this project was to familiarise myself with Express and so It may lack in certain areas such us User Experience.
 
 **Live demo:** https://inventory-manager-nour.netlify.app/
 
