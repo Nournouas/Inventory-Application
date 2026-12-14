@@ -34,7 +34,7 @@ const matchingCategoryIDQuery = `SELECT categoryID FROM products WHERE id = $1`;
 
 const deleteProductQuery = `DELETE FROM products WHERE id = $1;`;
 
-const addCategoryQuery = `INSERT INTO categories(categoryname, numberOfProducts, total) VALUES($1, 0 ,$2);`;
+const addCategoryQuery = `INSERT INTO categories(categoryname, total) VALUES($1,$2);`;
 
 const deleteProductOnCategoryQuery = `DELETE FROM products WHERE categoryid = $1;`;
 

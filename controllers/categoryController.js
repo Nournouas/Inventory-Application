@@ -93,6 +93,7 @@ const editCategory = async (req, res) => {
   res.render("categoriesEdit", {
     title: "category Edit",
     category: category.rows[0],
+    errors: []
   });
 };
 
@@ -101,14 +102,16 @@ const updateCategory = [
   async (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      const categories = await pool.query(getAllCategoriesQuery);
-      res.render("categories", {
-        title: "Categories",
-        categories: categories.rows,
-        errors: errors.errors,
+      return res.status(400).render("categoriesEdit", {
+        title: "category Edit",
+        category: {
+          id: req.params.category,
+          categoryname: req.body.categoryName,
+          total: req.body.categoryTotal,
+        },
+        errors: errors.array(),
       });
-      return;
-    }
+}
     const { categoryName, categoryTotal } = matchedData(req);
     const values = [categoryName, categoryTotal, req.params.category];
     try {
