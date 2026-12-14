@@ -38,6 +38,7 @@ const getAllProducts = async (req, res, next) => {
       title: "Products",
       products: products.rows,
       categories: categories.rows,
+      errors: []
     });
   } catch (err) {
     next(err);
@@ -50,8 +51,14 @@ const addProduct = [
   async (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      console.log(errors);
-      return res.status(400).redirect("/products");
+      const products = await pool.query(getAllProductsQuery);
+      const categories = await pool.query(getAllCategoriesQuery);
+      return res.status(400).render("items", {
+        title: "Products",
+        products: products.rows,
+        categories: categories.rows,
+        errors: errors.array(),
+      });
     }
     const {
       productName,
@@ -104,9 +111,10 @@ const editProduct = async (req, res) => {
   const product = await pool.query(getProductByIDQuery, [productId.product]);
   const categories = await pool.query(getAllCategoriesQuery);
   res.render("itemsEdit", {
-    title: "product Edit",
+    title: "Edit Product",
     categories: categories.rows,
     product: product.rows[0],
+    errors: [],
   });
 };
 
@@ -115,7 +123,22 @@ const updateProduct = [
   async (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).redirect("/products");
+      const categories = await pool.query(getAllCategoriesQuery);
+      const selectedCategory = categories.rows.find((category) => category.id == req.body.categoryId)
+      return res.status(400).render("itemsEdit", {
+        title: "Edit Product",
+        categories: categories.rows,
+        product: {
+          productname: req.body.productName,
+          categoryname: selectedCategory?.categoryname,
+          productid: req.params.product,
+          sku: req.body.productSKU,
+          price: req.body.productPrice,
+          stock: req.body.productStock,
+          capacity: req.body.productCapacity,
+        },
+        errors: errors.array(),
+      });
     }
     const {
       productName,
