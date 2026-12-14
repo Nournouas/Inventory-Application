@@ -1,13 +1,12 @@
 {
   "name": "inventory-application",
   "version": "1.0.0",
-  "description": "A basic invetory management webapp, using express, postgres, EJS and hosted on Netflify & Neon",
+  "description": "A basic inventory management webapp, using express, postgres, EJS and hosted on Netlify & Neon",
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node app.js",
     "dev": "nodemon app.js"
-
   },
   "keywords": [],
   "author": "",
@@ -21,8 +20,12 @@
     "express": "^5.3.0",
     "express-validator": "^7.3.2",
     "helmet": "^8.2.0",
-    "nodemon": "^3.1.14",
+
     "pg": "^8.21.0",
     "serverless-http": "^4.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "nodemon": "^3.1.14"
   }
 }
