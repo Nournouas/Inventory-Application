@@ -6,7 +6,7 @@ const {
   matchingCategoryIDQuery,
   deleteProductQuery,
   getProductByIDQuery,
-  updateProductQuery
+  updateProductQuery,
 } = require("../database/queries");
 const { body, matchedData, validationResult } = require("express-validator");
 
@@ -103,8 +103,12 @@ const editProduct = async (req, res) => {
   const productId = req.params;
   const product = await pool.query(getProductByIDQuery, [productId.product]);
   const categories = await pool.query(getAllCategoriesQuery);
-  res.render("itemsEdit", {title: "product Edit", categories: categories.rows , product: product.rows[0]})
-}
+  res.render("itemsEdit", {
+    title: "product Edit",
+    categories: categories.rows,
+    product: product.rows[0],
+  });
+};
 
 const updateProduct = [
   validateAddProduct,
@@ -128,7 +132,7 @@ const updateProduct = [
       productStock,
       productCapacity,
       categoryId,
-      req.params.product
+      req.params.product,
     ];
     try {
       await pool.query(updateProductQuery, values);
@@ -144,5 +148,5 @@ module.exports = {
   addProduct,
   deleteProduct,
   editProduct,
-  updateProduct
+  updateProduct,
 };

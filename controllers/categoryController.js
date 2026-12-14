@@ -42,7 +42,11 @@ const addCategory = [
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       const categories = await pool.query(getAllCategoriesQuery);
-      res.render("categories", {title: "Categories", categories: categories.rows, errors: errors.errors});
+      res.render("categories", {
+        title: "Categories",
+        categories: categories.rows,
+        errors: errors.errors,
+      });
       return;
     }
     const { categoryName, categoryTotal } = matchedData(req);
@@ -62,7 +66,11 @@ const deleteCategory = [
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       const categories = await pool.query(getAllCategoriesQuery);
-      res.render("categories", {title: "Categories", categories: categories.rows, errors: errors.errors});
+      res.render("categories", {
+        title: "Categories",
+        categories: categories.rows,
+        errors: errors.errors,
+      });
       return;
     }
     const { deleteId } = matchedData(req);
@@ -79,9 +87,14 @@ const deleteCategory = [
 
 const editCategory = async (req, res) => {
   const categoryId = req.params;
-  const category = await pool.query(getCategoryByIDQuery, [categoryId.category]);
-  res.render("categoriesEdit", {title: "category Edit", category: category.rows[0]})
-}
+  const category = await pool.query(getCategoryByIDQuery, [
+    categoryId.category,
+  ]);
+  res.render("categoriesEdit", {
+    title: "category Edit",
+    category: category.rows[0],
+  });
+};
 
 const updateCategory = [
   validateAddCategory,
@@ -89,7 +102,11 @@ const updateCategory = [
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       const categories = await pool.query(getAllCategoriesQuery);
-      res.render("categories", {title: "Categories", categories: categories.rows, errors: errors.errors});
+      res.render("categories", {
+        title: "Categories",
+        categories: categories.rows,
+        errors: errors.errors,
+      });
       return;
     }
     const { categoryName, categoryTotal } = matchedData(req);
@@ -103,12 +120,10 @@ const updateCategory = [
   },
 ];
 
-
-
 module.exports = {
   getAllCategories,
   deleteCategory,
   addCategory,
   editCategory,
-  updateCategory
+  updateCategory,
 };

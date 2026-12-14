@@ -5,7 +5,7 @@ const {
   addProduct,
   deleteProduct,
   editProduct,
-  updateProduct
+  updateProduct,
 } = require("../controllers/itemController");
 
 itemsRouter.get("/", getAllProducts);

@@ -1,4 +1,4 @@
-import express, {Router} from "express";
+import express, { Router } from "express";
 import serverless from "serverless-http";
 import { app } from "../../app";
 
