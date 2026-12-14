@@ -5,7 +5,9 @@ The focus of this project was to familiarise myself with Express and so It may l
  
 **Live demo:** https://inventory-manager-nour.netlify.app/
  
-![Products page](docs/screenshot-products.png)
+![Products page](public/app-screenshot-1.png)
+![Products page](public/app-screenshot-2.png)
+![Products page](public/app-screenshot-3.png)
  
 ## Features
  
